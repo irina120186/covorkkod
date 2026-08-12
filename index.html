@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse CRM — аналитика сделок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div class="brand-text">
+        <span class="brand-name">Pulse CRM</span>
+        <span class="brand-sub">аналитика сделок</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="userChip" class="user-chip" hidden></span>
+      <a id="portalLink" class="portal-link" href="#" target="_blank" rel="noopener" hidden>открыть в Битрикс24</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Connection / loading states -->
+    <section id="stateUnconnected" class="state-card" hidden>
+      <div class="state-icon">🔌</div>
+      <h2>Портал ещё не подключён</h2>
+      <p>Приложение не видит ключ доступа к данным Битрикс24. Как только портал будет подключён, аналитика появится здесь автоматически.</p>
+    </section>
+
+    <section id="stateError" class="state-card" hidden>
+      <div class="state-icon">⚠️</div>
+      <h2 id="errorTitle">Не удалось загрузить данные</h2>
+      <p id="errorText">Что-то пошло не так. Попробуйте обновить страницу или сменить период.</p>
+      <button class="btn ghost" id="retryBtn">Повторить</button>
+    </section>
+
+    <section id="stateLoading" class="state-card loading-card" hidden>
+      <div class="loader"></div>
+      <p>Собираем аналитику по сделкам…</p>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" hidden>
+      <!-- Period filter row -->
+      <div class="filterbar">
+        <div class="filter-label">
+          <span class="filter-kicker">Период</span>
+          <h1 id="periodTitle" class="period-title">—</h1>
+        </div>
+        <div class="filter-controls">
+          <button class="chip" data-preset="30d">30 дней</button>
+          <button class="chip" data-preset="90d">90 дней</button>
+          <button class="chip" data-preset="thisMonth">Этот месяц</button>
+          <button class="chip" data-preset="lastMonth">Прошлый месяц</button>
+          <button class="chip" data-preset="custom" id="customChip">Свой</button>
+          <div class="range" id="range" hidden>
+            <input type="date" id="from" />
+            <span class="range-sep">—</span>
+            <input type="date" id="to" />
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI -->
+      <div class="kpis">
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-label">Открытые сделки</span>
+            <span class="kpi-dot dot-open"></span>
+          </div>
+          <div class="kpi-value" id="kpiOpenSum">—</div>
+          <div class="kpi-foot" id="kpiOpenCount">— сделок в работе</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-label">Выиграно за период</span>
+            <span class="kpi-dot dot-won"></span>
+          </div>
+          <div class="kpi-value" id="kpiWon">—</div>
+          <div class="kpi-foot" id="kpiWonSub">сделок закрыто успешно</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-label">Средний чек</span>
+            <span class="kpi-dot dot-avg"></span>
+          </div>
+          <div class="kpi-value" id="kpiAvg">—</div>
+          <div class="kpi-foot">средняя сумма сделки за период</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-label">Создано сделок</span>
+            <span class="kpi-dot dot-total"></span>
+          </div>
+          <div class="kpi-value" id="kpiTotal">—</div>
+          <div class="kpi-foot">всего в выбранном периоде</div>
+        </article>
+      </div>
+
+      <!-- Content grid -->
+      <div class="grid">
+        <section class="panel funnel-panel">
+          <div class="panel-head">
+            <h2>Сводка по стадиям</h2>
+            <span id="funnelTruncated" class="trunc-badge" hidden>частичные данные</span>
+          </div>
+          <div id="funnel" class="funnel">
+            <div class="empty">Нет сделок за выбранный период</div>
+          </div>
+        </section>
+
+        <section class="panel recent-panel">
+          <div class="panel-head">
+            <h2>Последние сделки</h2>
+            <span id="recentCount" class="muted-sm"></span>
+          </div>
+          <div id="recentList" class="recent">
+            <div class="empty">Нет сделок за выбранный период</div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Pulse CRM · данные из вашего портала Битрикс24</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
